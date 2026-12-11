@@ -1,6 +1,7 @@
 OWNERDOMAIN=jayahemanthp.github.io
 ironsrc.com, 610395, DIRECT
 google.com, pub-4792246308197827, DIRECT, f08c47fec0942fa0
+facebook.com, 1476730417355480, DIRECT, c3e20eee3f780d68
 media.net, 8CUH2L333, RESELLER
 sharethrough.com, 3817, RESELLER, d53b998a7bd4ecd2
 playdigo.com, 1956, RESELLER
