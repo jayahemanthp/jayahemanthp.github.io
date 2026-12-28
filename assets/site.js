@@ -14,6 +14,30 @@
       m.addEventListener('error',drop);if(m.complete&&m.naturalWidth===0)drop();
     });
   });
+  // Refresh images from store.json, which the daily GitHub Action keeps up to date
+  var ok=function(u){return typeof u==='string'&&u.indexOf('https://play-lh.googleusercontent.com/')===0};
+  var size=function(u,s){return u.split('=')[0]+'='+s};
+  // Swap an image in only after the new one has actually loaded; otherwise keep what the page already has
+  function load(u){return new Promise(function(res,rej){var m=new Image();m.onload=function(){res(u)};m.onerror=rej;m.src=u})}
+  function swap(el,u){load(u).then(function(){el.src=u}).catch(function(){})}
+  fetch('assets/store.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(data){
+    document.querySelectorAll('[data-icon]').forEach(function(el){var g=data[el.dataset.icon];if(g&&ok(g.icon))swap(el,size(g.icon,'s256'))});
+    document.querySelectorAll('[data-hero]').forEach(function(el){var g=data[el.dataset.hero];if(g&&g.screenshots&&ok(g.screenshots[0]))swap(el,size(g.screenshots[0],'w1052-h592'))});
+    document.querySelectorAll('[data-shots]').forEach(function(s){
+      var g=data[s.dataset.shots];if(!g||!Array.isArray(g.screenshots))return;
+      var urls=g.screenshots.filter(ok);if(s.closest('#will,#block'))urls=urls.slice(0,+s.dataset.max);
+      if(!urls.length)return;
+      Promise.all(urls.map(function(u){return load(size(u,'w1052-h592'))})).then(function(){
+        s.textContent='';
+        urls.forEach(function(u,n){
+          var b=document.createElement('button'),m=document.createElement('img'),label=s.dataset.name+' screenshot '+(n+1);
+          b.type='button';b.className='shot';b.setAttribute('data-full',size(u,'w1600-h900'));b.setAttribute('aria-label','Enlarge '+label);
+          m.alt=label;m.width=526;m.height=296;m.src=size(u,'w1052-h592');
+          b.appendChild(m);s.appendChild(b);
+        });
+      }).catch(function(){});
+    });
+  }).catch(function(){ /* keep the images built into the page */ });
   d.addEventListener('click',function(e){
     var c=e.target.classList;
     if(e.target===d||c.contains('x'))d.close();

@@ -57,3 +57,32 @@ article.policy>p:first-child a{font-weight:600}
 .nav .full,nav .full{display:inline}
 @media(max-width:560px){nav .full{display:none}.shots img{height:auto;width:78vw}.quick a{flex:1 1 100%}header.site .wrap{height:58px}}
 @media(prefers-reduced-motion:reduce){button.shot,.quick a{transition:none}}
+
+/* v2 */
+:root{--display:"Lilita One","Bricolage Grotesque",system-ui,sans-serif}
+h1,h2,.brand{font-family:var(--display);font-weight:400!important;letter-spacing:0}
+.head h1,.head h2{font-family:var(--display)}
+.sky{position:relative;overflow:hidden;background:linear-gradient(#35c6f4,#a9ecfb);color:#08203f;padding:64px 0 250px}
+.sun{position:absolute;top:36px;right:7%;width:120px;height:120px;border-radius:50%;background:#ffd21f;box-shadow:0 0 0 18px #ffe45e88,0 0 0 40px #ffe45e44}
+.stage{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
+.sky h1{font-size:clamp(2.7rem,5.4vw,4.5rem);line-height:1}.sky p{font-size:1.25rem;max-width:36ch}
+.fans{position:relative;aspect-ratio:4/3}
+.fan{position:absolute;width:88%;aspect-ratio:16/9;object-fit:cover;border:8px solid #08203f;border-radius:26px;background:#0f2a4d;box-shadow:0 24px 50px #0005}
+.fan.back{top:2%;right:-2%;transform:rotate(6deg)}.fan.front{bottom:4%;left:0;transform:rotate(-5deg)}
+.hills{position:absolute;bottom:-1px;left:0;width:100%;height:240px}
+.runner{position:absolute;bottom:42px;left:-60px;width:46px;height:46px;border-radius:12px;background:#d61f00;border:4px solid #08203f;animation:dash 9s linear infinite}
+@keyframes dash{0%{transform:translate(0,0)}30%{transform:translate(30vw,0)}37%{transform:translate(37vw,-70px) rotate(180deg)}44%{transform:translate(44vw,0) rotate(360deg)}100%{transform:translate(110vw,0) rotate(360deg)}}
+.quick{gap:16px}.quick a{background:#fff;color:#08203f;border:3px solid #08203f;box-shadow:0 5px 0 #08203f;border-radius:20px}
+.quick a:hover{border-color:#08203f;transform:translateY(-3px);box-shadow:0 8px 0 #08203f}.quick img{width:52px;height:52px;border-radius:12px}
+.btn{background:#ffd21f;color:#08203f;border:3px solid #08203f;border-radius:16px;box-shadow:0 5px 0 #08203f}
+.btn:hover{background:#ffe45e;color:#08203f}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #08203f}
+.panel{border:3px solid #08203f;border-radius:32px;box-shadow:0 10px 0 #08203f;margin:56px 0}
+.panel.will{background:linear-gradient(#bdefff,#e9fbff)}
+.panel.block{background:#0f2a4d linear-gradient(90deg,#4285f433 2px,transparent 2px) 0 0/56px 100%}
+@media(prefers-color-scheme:dark){.panel.will{background:linear-gradient(#14416b,#0f2f52)}}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;overflow:visible}
+button.shot:first-child{grid-column:1/-1}
+.shots button.shot img{width:100%;height:auto;border:3px solid #08203f;border-radius:16px}
+@media(min-width:900px){#will,#block{display:grid;grid-template-columns:1fr 1.25fr;column-gap:40px;align-content:center}#will>*,#block>*{grid-column:1}#will>.shots{grid-column:2;grid-row:1/span 3;align-self:center}#block{grid-template-columns:1.25fr 1fr}#block>*{grid-column:2}#block>.shots{grid-column:1;grid-row:1/span 3;align-self:center}#will .head h2,#block .head h2{font-size:2.6rem}}
+@media(max-width:899px){.stage{grid-template-columns:1fr}.sky{padding-top:40px}.sun{width:70px;height:70px;top:16px;opacity:.8}}
+@media(prefers-reduced-motion:reduce){.runner{animation:none;left:8%}}
