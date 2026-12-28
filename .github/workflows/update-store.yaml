@@ -1,0 +1,29 @@
+name: Update Play Store images
+on:
+  schedule:
+    - cron: '30 2 * * *'   # daily, 08:00 India time
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save google-play-scraper@10.1.4
+      - run: node scripts/update-store.mjs
+      - name: Commit and rebuild the site if images changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet assets/store.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Play Store images" assets/store.json
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
