@@ -45,3 +45,15 @@
   });
   d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
 })();
+
+(function(){
+  var btn=document.querySelector('.theme'),root=document.documentElement;
+  if(!btn)return;
+  function show(t){root.dataset.theme=t;btn.setAttribute('aria-pressed',t==='dark');
+    var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#0d1426':'#ffffff'}
+  show(root.dataset.theme||'light');btn.hidden=false;
+  btn.addEventListener('click',function(){
+    var t=root.dataset.theme==='dark'?'light':'dark';show(t);
+    try{localStorage.setItem('theme',t)}catch(e){}
+  });
+})();
