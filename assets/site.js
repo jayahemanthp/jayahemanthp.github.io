@@ -25,7 +25,8 @@
     document.querySelectorAll('[data-hero]').forEach(function(el){var g=data[el.dataset.hero];if(g&&g.screenshots&&ok(g.screenshots[0]))swap(el,size(g.screenshots[0],'w1052-h592'))});
     document.querySelectorAll('[data-shots]').forEach(function(s){
       var g=data[s.dataset.shots];if(!g||!Array.isArray(g.screenshots))return;
-      var urls=g.screenshots.filter(ok);if(s.closest('#will,#block'))urls=urls.slice(0,+s.dataset.max);
+      var urls=g.screenshots.filter(ok).filter(function(u,i,a){return a.findIndex(function(x){return x.split('=')[0]===u.split('=')[0]})===i});
+      if(s.closest('#will,#block')){var k=+s.dataset.skip||0;urls=urls.slice(k,k+ +s.dataset.max)}
       if(!urls.length)return;
       Promise.all(urls.map(function(u){return load(size(u,'w1052-h592'))})).then(function(){
         s.textContent='';
