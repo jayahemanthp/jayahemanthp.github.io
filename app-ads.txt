@@ -522,7 +522,7 @@ appnexus.com,15127,RESELLER,f5ab79cb980f11d1
 anzu.io,694ac1b38f0e5ae09b604cb8,RESELLER
 chocolateplatform.com, 14630, RESELLER, 49a66ce31a704197
 media.net, 8CA5W5AK6, Reseller
-rubiconproject.com, 27136, RESELLER, 0bfd66d529a5580
+rubiconproject.com, 27136, RESELLER, 0bfd66d529a55807
 onlinemediasolutions.com,20522,RESELLER,b3868b187e4b6402
 conversantmedia.com, 100664, RESELLER, 03113cd04947736d
 video.unrulymedia.com, 505354689, RESELLER
@@ -573,7 +573,6 @@ rubiconproject.com, 24956, RESELLER, 0bfd66d529a55807
 loopme.com, 11119, RESELLER, 6c8d5f95897a5a3b
 triplelift.com, 14848, RESELLER, 6c33edb13117fd86
 inmobi.com, 3a4f7da341dd490cbb7dde02b126275e, RESELLER, 83e75a7ae333ca9d
-kidoz.net, 15614, RESELLER, a109366414b7335e
 videoheroes.tv, 212732, RESELLER, 064bc410192443d8
 emittenteeditoriale.it, AJxF6R130a9M6CaTvK, RESELLER
 adgrid.io, 33342, RESELLER
@@ -736,7 +735,6 @@ video.unrulymedia.com, 2979066401945419350, RESELLER
 pubmatic.com, 163753, RESELLER, 5d62403b186f2ace
 smaato.com, 1100057628, RESELLER, 07bcf65f187117b4
 appnexus.com, 12976 , RESELLER, f5ab79cb980f11d1
-prado.co,15614,RESELLER
 openx.com, 559912325, RESELLER, 6a698e2ec38604c6
 serpensx.com, SRP25C70034, RESELLER
 lijit.com,473316,RESELLER,fafdf38b16bf6b2b
@@ -761,7 +759,6 @@ loopme.com,11524,RESELLER,6c8d5f95897a5a3b
 gravite.net,AJxF6R76a9M6CaTvK,RESELLER
 video.unrulymedia.com, 839999282, RESELLER, 98c21ef9a666c68b
 lijit.com, 273644, RESELLER, fafdf38b16bf6b2b
-triplelift.com, 14800, RESELLER
 sonobi.com,97e60f3067,RESELLER,d1a215d9eb5aee9e
 datacygnal.io, 15361540, RESELLER
 triplelift.com, 14928, RESELLER, 6c33edb13117fd86
@@ -887,7 +884,6 @@ bluexad.ai, 1993610319863222272, RESELLER
 bidmachine.io, 1187, RESELLER
 playdigo.com, 2206, Reseller, 92011346d63d3c30
 smartadserver.com,3797,RESELLER
-mindtos.com,mt0b219ff842ee3772,RESELLER
 outbrain.com, 00dbc7a68d0cd51d55ac0aa9e1918c9a34, RESELLER
 seedtag.com, 674f42e4de70100007eeab9d, RESELLER
 triplelift.com, 14928-EB, RESELLER, 6c33edb13117fd86
@@ -1050,7 +1046,6 @@ qortex.ai, 200807, RESELLER
 pubmatic.com, 163066, RESELLER, 5d62403b186f2ace
 smaato.com, 1100060389, RESELLER, 07bcf65f187117b4
 brightcom.com,20522,RESELLER
-adform.com, 2664, RESELLER
 openx.com, 537100188, RESELLER, 6a698e2ec38604c6
 rubiconproject.com, 17178, RESELLER, 0bfd66d529a55807
 algorix.co, 604547, RESELLER, 5b394c12fea27a1d

@@ -48,13 +48,22 @@
 })();
 
 (function(){
-  var btn=document.querySelector('.theme'),root=document.documentElement;
+  var btn=document.querySelector('.theme'),root=document.documentElement,dark=matchMedia('(prefers-color-scheme: dark)');
   if(!btn)return;
-  function show(t){root.dataset.theme=t;btn.setAttribute('aria-pressed',t==='dark');
-    var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#0d1426':'#ffffff'}
+  function saved(){try{var t=localStorage.getItem('theme');return t==='light'||t==='dark'?t:null}catch(e){return null}}
+  function show(t){
+    root.dataset.theme=t;btn.setAttribute('aria-pressed',t==='dark');
+    var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#0d1426':'#ffffff';
+  }
+  // Use the saved choice, else follow the device
+  function sync(){show(saved()||(dark.matches?'dark':'light'))}
   show(root.dataset.theme||'light');btn.hidden=false;
   btn.addEventListener('click',function(){
     var t=root.dataset.theme==='dark'?'light':'dark';show(t);
     try{localStorage.setItem('theme',t)}catch(e){}
   });
+  if(dark.addEventListener)dark.addEventListener('change',function(e){show(saved()||(e.matches?'dark':'light'))});
+  window.addEventListener('storage',function(e){if(e.key==='theme')sync()});
+  // Pages restored with the Back button keep their old theme unless refreshed here
+  window.addEventListener('pageshow',function(e){if(e.persisted&&saved())sync()});
 })();
